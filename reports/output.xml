@@ -1,0 +1,1622 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.10.2 on win32)" generated="2026-06-05T17:08:03.558210" rpa="false" schemaversion="5">
+<suite id="s1" name="Features" source="C:\Users\Kamyab\Desktop\checkout-payment-api-automation\features">
+<suite id="s1-s1" name="Payment Rules.Feature" source="C:\Users\Kamyab\Desktop\checkout-payment-api-automation\features\payment_rules.feature.robot">
+<kw name="Start Local Payment Fake Server" owner="payment_api" type="SETUP">
+<kw name="Create Directory" owner="OperatingSystem">
+<msg time="2026-06-05T17:08:04.073177" level="INFO" html="true">Directory '&lt;a href="file://C:\Users\Kamyab\Desktop\checkout-payment-api-automation\reports"&gt;C:\Users\Kamyab\Desktop\checkout-payment-api-automation\reports&lt;/a&gt;' already exists.</msg>
+<arg>${EXECDIR}${/}reports</arg>
+<doc>Creates the specified directory.</doc>
+<status status="PASS" start="2026-06-05T17:08:04.072187" elapsed="0.000990"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:04.074174" level="INFO">${server_path} = C:\Users\Kamyab\Desktop\checkout-payment-api-automation\fake_server.py</msg>
+<var>${server_path}</var>
+<arg>${EXECDIR}${/}fake_server.py</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-05T17:08:04.073177" elapsed="0.000997"/>
+</kw>
+<kw name="Start Process" owner="Process">
+<msg time="2026-06-05T17:08:04.075171" level="INFO">Starting process:
+python C:\Users\Kamyab\Desktop\checkout-payment-api-automation\fake_server.py</msg>
+<arg>python</arg>
+<arg>${server_path}</arg>
+<arg>stdout=${SERVER_LOG}</arg>
+<arg>stderr=${SERVER_ERR}</arg>
+<arg>alias=payment_fake_server</arg>
+<doc>Starts a new process on background.</doc>
+<status status="PASS" start="2026-06-05T17:08:04.074174" elapsed="0.001995"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-06-05T17:08:05.090563" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-06-05T17:08:04.077166" elapsed="1.013397"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:05.092603" level="INFO">Creating Session using : alias=checkout, url=http://localhost:8080, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>checkout</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-06-05T17:08:05.091595" elapsed="0.001994"/>
+</kw>
+<doc>Starts the tiny local fake API server used by the suite.</doc>
+<status status="PASS" start="2026-06-05T17:08:04.071184" elapsed="1.022405"/>
+</kw>
+<test id="s1-s1-t1" name="S1 Happy Path - Online Wallet And BNPL Are Valid" line="9">
+<kw name="Given Payment Scenario &quot;happy_path&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:05.100577" level="INFO">${params} = {'scenario': 'happy_path', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:05.099579" elapsed="0.000998"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:07.163504" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=happy_path&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=happy_path&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:07.163504" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=happy_path&amp;CellNumber=09120000000 
+ status=200, reason=OK 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:07 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '595'} 
+ body={"status": 200, "payment_methods": [{"id": 1, "type": "online", "title": "Online Payment", "is_clickable": true}, {"id": 11, "type": "wallet", "title": "Digital Wallet", "is_clickable": true, "source_id": 316}, {"id": 8, "type": "bnpl", "title": "پرداخت اعتباری", "is_clickable": true, "source_id": 367, "options": [{"source_id": 386, "title": "1 قسطه", "credit": 50000000, "is_active": true, "is_default": true, "price_type": "CASH_PRICE"}, {"source_id": 387, "title": "3 قسطه", "credit": 409361033, "is_active": true, "is_default": false, "price_type": "CREDIT_PRICE"}]}]} 
+ </msg>
+<msg time="2026-06-05T17:08:07.163504" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:05.101562" elapsed="2.061942"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.164501" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 11, 'type': 'wallet', 'title': 'Digital Wallet', 'is_clickable': True, 'source_...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.163504" elapsed="0.000997"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:07.164501" elapsed="0.000000"/>
+</return>
+<msg time="2026-06-05T17:08:07.165498" level="INFO">${http_status} = 200</msg>
+<msg time="2026-06-05T17:08:07.165498" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 11, 'type': 'wallet', 'title': 'Digital Wallet', 'is_clickable': True, 'source_...</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:05.098590" elapsed="2.066908"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.166496" level="INFO">${HTTP_STATUS} = 200</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.165498" elapsed="0.000998"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.167493" level="INFO">${RESPONSE_BODY} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 11, 'type': 'wallet', 'title': 'Digital Wallet', 'is_clickable': True, 'source_...</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.166496" elapsed="0.000997"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.168491" level="INFO">HTTP status: 200</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.167493" elapsed="0.000998"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.169489" level="INFO">Response body: {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 11, 'type': 'wallet', 'title': 'Digital Wallet', 'is_clickable': True, 'source_id': 316}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title': '1 قسطه', 'credit': 50000000, 'is_active': True, 'is_default': True, 'price_type': 'CASH_PRICE'}, {'source_id': 387, 'title': '3 قسطه', 'credit': 409361033, 'is_active': True, 'is_default': False, 'price_type': 'CREDIT_PRICE'}]}]}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.168491" elapsed="0.000998"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:05.096595" elapsed="2.072894"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.172479" elapsed="0.000000"/>
+</kw>
+<msg time="2026-06-05T17:08:07.172479" level="INFO">${validation_status} = PASS</msg>
+<msg time="2026-06-05T17:08:07.172479" level="INFO">${validation_result} = {'selectable_methods': ['online', 'wallet', 'bnpl'], 'non_selectable_methods': [], 'eligible_options': [{'source_id': 386, 'title': '1 قسطه', 'eligible': True, 'reason': 'eligible'}, {'source_id': 387...</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.171491" elapsed="0.000988"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.173477" level="INFO">${VALIDATION_STATUS} = PASS</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.173477" elapsed="0.000000"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.174521" level="INFO">${VALIDATION_RESULT} = {'selectable_methods': ['online', 'wallet', 'bnpl'], 'non_selectable_methods': [], 'eligible_options': [{'source_id': 386, 'title': '1 قسطه', 'eligible': True, 'reason': 'eligible'}, {'source_id': 387...</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.173477" elapsed="0.001044"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.174521" level="INFO">Validation status: PASS</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.174521" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.175512" level="INFO">Validation result: {'selectable_methods': ['online', 'wallet', 'bnpl'], 'non_selectable_methods': [], 'eligible_options': [{'source_id': 386, 'title': '1 قسطه', 'eligible': True, 'reason': 'eligible'}, {'source_id': 387, 'title': '3 قسطه', 'eligible': True, 'reason': 'eligible'}], 'ineligible_options': [], 'bnpl_options_count': 2}</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.174521" elapsed="0.000991"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.170523" elapsed="0.004989"/>
+</kw>
+<kw name="Then Validation Should Pass" owner="payment_steps">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>PASS</arg>
+<arg>msg=Expected validation to pass, but it failed: ${VALIDATION_RESULT}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.176507" elapsed="0.001000"/>
+</kw>
+<doc>BDD Then step for positive/rule-coverage cases.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.175512" elapsed="0.001995"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>payment</tag>
+<tag>positive</tag>
+<tag>R1</tag>
+<tag>R2</tag>
+<tag>R4</tag>
+<tag>R5</tag>
+<tag>R6</tag>
+<tag>R7</tag>
+<status status="PASS" start="2026-06-05T17:08:05.093589" elapsed="2.084874"/>
+</test>
+<test id="s1-s1-t2" name="S2 BNPL Blocked - Non Clickable BNPL May Have Empty Options" line="15">
+<kw name="Given Payment Scenario &quot;bnpl_blocked&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:07.181492" level="INFO">${params} = {'scenario': 'bnpl_blocked', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.180498" elapsed="0.000994"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:09.226518" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=bnpl_blocked&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=bnpl_blocked&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:09.227516" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=bnpl_blocked&amp;CellNumber=09120000000 
+ status=200, reason=OK 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:09 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '237'} 
+ body={"status": 200, "payment_methods": [{"id": 1, "type": "online", "title": "Online Payment", "is_clickable": true}, {"id": 8, "type": "bnpl", "title": "پرداخت اعتباری", "is_clickable": false, "source_id": 367, "options": []}]} 
+ </msg>
+<msg time="2026-06-05T17:08:09.227516" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.181492" elapsed="2.046024"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.230508" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': False, 'source_id...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.228514" elapsed="0.002991"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:09.231505" elapsed="0.000000"/>
+</return>
+<msg time="2026-06-05T17:08:09.233499" level="INFO">${http_status} = 200</msg>
+<msg time="2026-06-05T17:08:09.233499" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': False, 'source_id...</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.180498" elapsed="2.053999"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.238489" level="INFO">${HTTP_STATUS} = 200</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.235496" elapsed="0.002993"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.242509" level="INFO">${RESPONSE_BODY} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': False, 'source_id...</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.239486" elapsed="0.003023"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.243508" level="INFO">HTTP status: 200</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.242509" elapsed="0.000999"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.243508" level="INFO">Response body: {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': False, 'source_id': 367, 'options': []}]}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.243508" elapsed="0.000000"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:07.180498" elapsed="2.063010"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.244467" elapsed="0.000997"/>
+</kw>
+<msg time="2026-06-05T17:08:09.245464" level="INFO">${validation_status} = PASS</msg>
+<msg time="2026-06-05T17:08:09.245464" level="INFO">${validation_result} = {'selectable_methods': ['online'], 'non_selectable_methods': ['bnpl'], 'eligible_options': [], 'ineligible_options': [], 'bnpl_options_count': 0}</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.244467" elapsed="0.000997"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.245464" level="INFO">${VALIDATION_STATUS} = PASS</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.245464" elapsed="0.000000"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.246461" level="INFO">${VALIDATION_RESULT} = {'selectable_methods': ['online'], 'non_selectable_methods': ['bnpl'], 'eligible_options': [], 'ineligible_options': [], 'bnpl_options_count': 0}</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.246461" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.246461" level="INFO">Validation status: PASS</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.246461" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.247458" level="INFO">Validation result: {'selectable_methods': ['online'], 'non_selectable_methods': ['bnpl'], 'eligible_options': [], 'ineligible_options': [], 'bnpl_options_count': 0}</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.247458" elapsed="0.000000"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.244467" elapsed="0.002991"/>
+</kw>
+<kw name="Then Validation Should Pass" owner="payment_steps">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>PASS</arg>
+<arg>msg=Expected validation to pass, but it failed: ${VALIDATION_RESULT}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.248135" elapsed="0.000000"/>
+</kw>
+<doc>BDD Then step for positive/rule-coverage cases.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.248135" elapsed="0.001000"/>
+</kw>
+<kw name="And BNPL Method Should Be Non Selectable" owner="payment_steps">
+<kw name="Method Should Not Be Selectable" owner="payment_validator">
+<arg>${VALIDATION_RESULT}</arg>
+<arg>bnpl</arg>
+<doc>Robot keyword: Method Should Not Be Selectable.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.249354" elapsed="0.000000"/>
+</kw>
+<doc>Asserts R2 behavior for blocked BNPL.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.249354" elapsed="0.000000"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>payment</tag>
+<tag>positive</tag>
+<tag>R2</tag>
+<tag>R4</tag>
+<status status="PASS" start="2026-06-05T17:08:07.179460" elapsed="2.070882"/>
+</test>
+<test id="s1-s1-t3" name="S3 Insufficient Credit - Option Is Ineligible" line="22">
+<kw name="Given Payment Scenario &quot;insufficient_credit&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:09.254164" level="INFO">${params} = {'scenario': 'insufficient_credit', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.254164" elapsed="0.000000"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:11.298981" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=insufficient_credit&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=insufficient_credit&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:11.298981" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=insufficient_credit&amp;CellNumber=09120000000 
+ status=200, reason=OK 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:11 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '491'} 
+ body={"status": 200, "payment_methods": [{"id": 1, "type": "online", "title": "Online Payment", "is_clickable": true}, {"id": 8, "type": "bnpl", "title": "پرداخت اعتباری", "is_clickable": true, "source_id": 367, "options": [{"source_id": 386, "title": "1 قسطه", "credit": 0, "is_active": true, "is_default": false, "price_type": "CASH_PRICE"}, {"source_id": 387, "title": "3 قسطه", "credit": 409361033, "is_active": true, "is_default": true, "price_type": "CREDIT_PRICE"}]}]} 
+ </msg>
+<msg time="2026-06-05T17:08:11.299977" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.254164" elapsed="2.045813"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.302959" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id'...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.300965" elapsed="0.001994"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:11.302959" elapsed="0.000000"/>
+</return>
+<msg time="2026-06-05T17:08:11.303916" level="INFO">${http_status} = 200</msg>
+<msg time="2026-06-05T17:08:11.304914" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id'...</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.253157" elapsed="2.051757"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.304914" level="INFO">${HTTP_STATUS} = 200</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.304914" elapsed="0.000000"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.306945" level="INFO">${RESPONSE_BODY} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id'...</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.304914" elapsed="0.002031"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.306945" level="INFO">HTTP status: 200</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.306945" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.307941" level="INFO">Response body: {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title': '1 قسطه', 'credit': 0, 'is_active': True, 'is_default': False, 'price_type': 'CASH_PRICE'}, {'source_id': 387, 'title': '3 قسطه', 'credit': 409361033, 'is_active': True, 'is_default': True, 'price_type': 'CREDIT_PRICE'}]}]}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.307941" elapsed="0.000000"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:09.252159" elapsed="2.055782"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.308902" elapsed="0.001034"/>
+</kw>
+<msg time="2026-06-05T17:08:11.309936" level="INFO">${validation_status} = PASS</msg>
+<msg time="2026-06-05T17:08:11.309936" level="INFO">${validation_result} = {'selectable_methods': ['online', 'bnpl'], 'non_selectable_methods': [], 'eligible_options': [{'source_id': 387, 'title': '3 قسطه', 'eligible': True, 'reason': 'eligible'}], 'ineligible_options': [{'s...</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.308902" elapsed="0.001034"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.310933" level="INFO">${VALIDATION_STATUS} = PASS</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.310933" elapsed="0.000000"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.311930" level="INFO">${VALIDATION_RESULT} = {'selectable_methods': ['online', 'bnpl'], 'non_selectable_methods': [], 'eligible_options': [{'source_id': 387, 'title': '3 قسطه', 'eligible': True, 'reason': 'eligible'}], 'ineligible_options': [{'s...</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.310933" elapsed="0.000997"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.311930" level="INFO">Validation status: PASS</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.311930" elapsed="0.000997"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.312927" level="INFO">Validation result: {'selectable_methods': ['online', 'bnpl'], 'non_selectable_methods': [], 'eligible_options': [{'source_id': 387, 'title': '3 قسطه', 'eligible': True, 'reason': 'eligible'}], 'ineligible_options': [{'source_id': 386, 'title': '1 قسطه', 'eligible': False, 'reason': 'R5: is_active must be true and credit must be &gt; 0'}], 'bnpl_options_count': 2}</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.312927" elapsed="0.000000"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.308902" elapsed="0.004025"/>
+</kw>
+<kw name="Then Validation Should Pass" owner="payment_steps">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>PASS</arg>
+<arg>msg=Expected validation to pass, but it failed: ${VALIDATION_RESULT}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.313816" elapsed="0.000999"/>
+</kw>
+<doc>BDD Then step for positive/rule-coverage cases.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.313816" elapsed="0.000999"/>
+</kw>
+<kw name="And Option &quot;386&quot; Should Be Ineligible" owner="payment_steps" source_name="Option &quot;${source_id}&quot; Should Be Ineligible">
+<kw name="Option Should Be Ineligible" owner="payment_validator">
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${source_id}</arg>
+<doc>Robot keyword: Option Should Be Ineligible.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.315317" elapsed="0.000000"/>
+</kw>
+<doc>Asserts R5 behavior for a specific BNPL option.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.315317" elapsed="0.001000"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>payment</tag>
+<tag>positive</tag>
+<tag>R5</tag>
+<status status="PASS" start="2026-06-05T17:08:09.251159" elapsed="2.065378"/>
+</test>
+<test id="s1-s1-t4" name="S4 Non Active Option - Option Is Ineligible" line="29">
+<kw name="Given Payment Scenario &quot;non_active_option&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:11.320535" level="INFO">${params} = {'scenario': 'non_active_option', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.319518" elapsed="0.001017"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:13.363067" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=non_active_option&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=non_active_option&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:13.364065" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=non_active_option&amp;CellNumber=09120000000 
+ status=200, reason=OK 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:13 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '499'} 
+ body={"status": 200, "payment_methods": [{"id": 1, "type": "online", "title": "Online Payment", "is_clickable": true}, {"id": 8, "type": "bnpl", "title": "پرداخت اعتباری", "is_clickable": true, "source_id": 367, "options": [{"source_id": 386, "title": "1 قسطه", "credit": 50000000, "is_active": false, "is_default": false, "price_type": "CASH_PRICE"}, {"source_id": 387, "title": "3 قسطه", "credit": 409361033, "is_active": true, "is_default": true, "price_type": "CREDIT_PRICE"}]}]} 
+ </msg>
+<msg time="2026-06-05T17:08:13.364065" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.320535" elapsed="2.043530"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.368050" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id'...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.365061" elapsed="0.002989"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:13.369047" elapsed="0.000000"/>
+</return>
+<msg time="2026-06-05T17:08:13.373033" level="INFO">${http_status} = 200</msg>
+<msg time="2026-06-05T17:08:13.373033" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id'...</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.319518" elapsed="2.054513"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.377022" level="INFO">${HTTP_STATUS} = 200</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.375028" elapsed="0.001994"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.382008" level="INFO">${RESPONSE_BODY} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id'...</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.378019" elapsed="0.003989"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.383007" level="INFO">HTTP status: 200</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.382008" elapsed="0.000999"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.384001" level="INFO">Response body: {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title': '1 قسطه', 'credit': 50000000, 'is_active': False, 'is_default': False, 'price_type': 'CASH_PRICE'}, {'source_id': 387, 'title': '3 قسطه', 'credit': 409361033, 'is_active': True, 'is_default': True, 'price_type': 'CREDIT_PRICE'}]}]}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.384001" elapsed="0.000000"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:11.318539" elapsed="2.065462"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.387029" elapsed="0.000000"/>
+</kw>
+<msg time="2026-06-05T17:08:13.387029" level="INFO">${validation_status} = PASS</msg>
+<msg time="2026-06-05T17:08:13.388026" level="INFO">${validation_result} = {'selectable_methods': ['online', 'bnpl'], 'non_selectable_methods': [], 'eligible_options': [{'source_id': 387, 'title': '3 قسطه', 'eligible': True, 'reason': 'eligible'}], 'ineligible_options': [{'s...</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.385996" elapsed="0.002030"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.389022" level="INFO">${VALIDATION_STATUS} = PASS</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.388026" elapsed="0.000996"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.390019" level="INFO">${VALIDATION_RESULT} = {'selectable_methods': ['online', 'bnpl'], 'non_selectable_methods': [], 'eligible_options': [{'source_id': 387, 'title': '3 قسطه', 'eligible': True, 'reason': 'eligible'}], 'ineligible_options': [{'s...</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.389022" elapsed="0.000997"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.391020" level="INFO">Validation status: PASS</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.390019" elapsed="0.001001"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.391020" level="INFO">Validation result: {'selectable_methods': ['online', 'bnpl'], 'non_selectable_methods': [], 'eligible_options': [{'source_id': 387, 'title': '3 قسطه', 'eligible': True, 'reason': 'eligible'}], 'ineligible_options': [{'source_id': 386, 'title': '1 قسطه', 'eligible': False, 'reason': 'R5: is_active must be true and credit must be &gt; 0'}], 'bnpl_options_count': 2}</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.391020" elapsed="0.000000"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.385003" elapsed="0.007014"/>
+</kw>
+<kw name="Then Validation Should Pass" owner="payment_steps">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>PASS</arg>
+<arg>msg=Expected validation to pass, but it failed: ${VALIDATION_RESULT}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.393013" elapsed="0.000000"/>
+</kw>
+<doc>BDD Then step for positive/rule-coverage cases.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.392017" elapsed="0.000996"/>
+</kw>
+<kw name="And Option &quot;386&quot; Should Be Ineligible" owner="payment_steps" source_name="Option &quot;${source_id}&quot; Should Be Ineligible">
+<kw name="Option Should Be Ineligible" owner="payment_validator">
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${source_id}</arg>
+<doc>Robot keyword: Option Should Be Ineligible.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.393861" elapsed="0.001001"/>
+</kw>
+<doc>Asserts R5 behavior for a specific BNPL option.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.393861" elapsed="0.001001"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>payment</tag>
+<tag>positive</tag>
+<tag>R5</tag>
+<status status="PASS" start="2026-06-05T17:08:11.317500" elapsed="2.077634"/>
+</test>
+<test id="s1-s1-t5" name="S5 Multiple Default Eligible Options - Fails R6" line="36">
+<kw name="Given Payment Scenario &quot;multiple_default_options&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:13.397967" level="INFO">${params} = {'scenario': 'multiple_default_options', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.397967" elapsed="0.000000"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:15.454609" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=multiple_default_options&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=multiple_default_options&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:15.455607" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=multiple_default_options&amp;CellNumber=09120000000 
+ status=200, reason=OK 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:15 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '497'} 
+ body={"status": 200, "payment_methods": [{"id": 1, "type": "online", "title": "Online Payment", "is_clickable": true}, {"id": 8, "type": "bnpl", "title": "پرداخت اعتباری", "is_clickable": true, "source_id": 367, "options": [{"source_id": 386, "title": "1 قسطه", "credit": 50000000, "is_active": true, "is_default": true, "price_type": "CASH_PRICE"}, {"source_id": 387, "title": "3 قسطه", "credit": 409361033, "is_active": true, "is_default": true, "price_type": "CREDIT_PRICE"}]}]} 
+ </msg>
+<msg time="2026-06-05T17:08:15.456604" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.398965" elapsed="2.057639"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.459597" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id'...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.457601" elapsed="0.001996"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:15.459597" elapsed="0.000000"/>
+</return>
+<msg time="2026-06-05T17:08:15.462587" level="INFO">${http_status} = 200</msg>
+<msg time="2026-06-05T17:08:15.463586" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id'...</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.397967" elapsed="2.065619"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.465578" level="INFO">${HTTP_STATUS} = 200</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.463586" elapsed="0.001992"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.469566" level="INFO">${RESPONSE_BODY} = {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id'...</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.466576" elapsed="0.002990"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.470564" level="INFO">HTTP status: 200</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.470564" elapsed="0.000997"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.472559" level="INFO">Response body: {'status': 200, 'payment_methods': [{'id': 1, 'type': 'online', 'title': 'Online Payment', 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title': '1 قسطه', 'credit': 50000000, 'is_active': True, 'is_default': True, 'price_type': 'CASH_PRICE'}, {'source_id': 387, 'title': '3 قسطه', 'credit': 409361033, 'is_active': True, 'is_default': True, 'price_type': 'CREDIT_PRICE'}]}]}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.471561" elapsed="0.000998"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:13.396968" elapsed="2.075591"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<msg time="2026-06-05T17:08:15.475285" level="FAIL">[R6] Exactly one eligible BNPL option must have is_default=true. eligible_count=2, default_count=2</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="FAIL" start="2026-06-05T17:08:15.475285" elapsed="0.000997">[R6] Exactly one eligible BNPL option must have is_default=true. eligible_count=2, default_count=2</status>
+</kw>
+<msg time="2026-06-05T17:08:15.476282" level="INFO">${validation_status} = FAIL</msg>
+<msg time="2026-06-05T17:08:15.476282" level="INFO">${validation_result} = [R6] Exactly one eligible BNPL option must have is_default=true. eligible_count=2, default_count=2</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.474291" elapsed="0.001991"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.477279" level="INFO">${VALIDATION_STATUS} = FAIL</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.477279" elapsed="0.000000"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.479275" level="INFO">${VALIDATION_RESULT} = [R6] Exactly one eligible BNPL option must have is_default=true. eligible_count=2, default_count=2</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.478277" elapsed="0.000998"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.479275" level="INFO">Validation status: FAIL</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.479275" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.480268" level="INFO">Validation result: [R6] Exactly one eligible BNPL option must have is_default=true. eligible_count=2, default_count=2</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.480268" elapsed="0.000000"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.473251" elapsed="0.007017"/>
+</kw>
+<kw name="Then Validation Should Fail With Rule &quot;R6&quot;" owner="payment_steps" source_name="Validation Should Fail With Rule &quot;${rule_code}&quot;">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>FAIL</arg>
+<arg>msg=Expected validation to fail with ${rule_code}, but it passed.</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.481364" elapsed="0.001001"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${VALIDATION_RESULT}</arg>
+<arg>[${rule_code}]</arg>
+<arg>msg=Failure did not contain expected rule code ${rule_code}. Actual: ${VALIDATION_RESULT}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.482365" elapsed="0.000997"/>
+</kw>
+<doc>BDD Then step for negative cases. Checks the failure is actionable and rule-specific.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.481364" elapsed="0.003005"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>negative</tag>
+<tag>payment</tag>
+<tag>R6</tag>
+<status status="PASS" start="2026-06-05T17:08:13.396241" elapsed="2.088128"/>
+</test>
+<test id="s1-s1-t6" name="S6 Missing Required Method Field - Fails R1" line="42">
+<kw name="Given Payment Scenario &quot;missing_required_field&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:15.488561" level="INFO">${params} = {'scenario': 'missing_required_field', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.487564" elapsed="0.000997"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:17.530318" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=missing_required_field&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=missing_required_field&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:17.531315" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=missing_required_field&amp;CellNumber=09120000000 
+ status=200, reason=OK 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:17 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '319'} 
+ body={"status": 200, "payment_methods": [{"id": 1, "is_clickable": true}, {"id": 8, "type": "bnpl", "title": "پرداخت اعتباری", "is_clickable": true, "source_id": 367, "options": [{"source_id": 386, "title": "1 قسطه", "credit": 50000000, "is_active": true, "is_default": true, "price_type": "CASH_PRICE"}]}]} 
+ </msg>
+<msg time="2026-06-05T17:08:17.531315" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.488561" elapsed="2.042754"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.533311" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title'...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.532312" elapsed="0.001996"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:17.534308" elapsed="0.000000"/>
+</return>
+<msg time="2026-06-05T17:08:17.536302" level="INFO">${http_status} = 200</msg>
+<msg time="2026-06-05T17:08:17.536302" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 1, 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title'...</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.486564" elapsed="2.049738"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.538296" level="INFO">${HTTP_STATUS} = 200</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.537299" elapsed="0.000997"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.542284" level="INFO">${RESPONSE_BODY} = {'status': 200, 'payment_methods': [{'id': 1, 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title'...</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.539294" elapsed="0.002990"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.543282" level="INFO">HTTP status: 200</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.543282" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.544280" level="INFO">Response body: {'status': 200, 'payment_methods': [{'id': 1, 'is_clickable': True}, {'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title': '1 قسطه', 'credit': 50000000, 'is_active': True, 'is_default': True, 'price_type': 'CASH_PRICE'}]}]}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.544280" elapsed="0.000997"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:15.486564" elapsed="2.058713"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<msg time="2026-06-05T17:08:17.547271" level="FAIL">[R1] Missing required field 'payment_methods[0].type'</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="FAIL" start="2026-06-05T17:08:17.547271" elapsed="0.000997">[R1] Missing required field 'payment_methods[0].type'</status>
+</kw>
+<msg time="2026-06-05T17:08:17.548268" level="INFO">${validation_status} = FAIL</msg>
+<msg time="2026-06-05T17:08:17.548268" level="INFO">${validation_result} = [R1] Missing required field 'payment_methods[0].type'</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.546274" elapsed="0.001994"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.549266" level="INFO">${VALIDATION_STATUS} = FAIL</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.548268" elapsed="0.000998"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.550264" level="INFO">${VALIDATION_RESULT} = [R1] Missing required field 'payment_methods[0].type'</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.550264" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.551261" level="INFO">Validation status: FAIL</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.551261" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.552257" level="INFO">Validation result: [R1] Missing required field 'payment_methods[0].type'</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.552257" elapsed="0.000000"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.545277" elapsed="0.006980"/>
+</kw>
+<kw name="Then Validation Should Fail With Rule &quot;R1&quot;" owner="payment_steps" source_name="Validation Should Fail With Rule &quot;${rule_code}&quot;">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>FAIL</arg>
+<arg>msg=Expected validation to fail with ${rule_code}, but it passed.</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.554317" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${VALIDATION_RESULT}</arg>
+<arg>[${rule_code}]</arg>
+<arg>msg=Failure did not contain expected rule code ${rule_code}. Actual: ${VALIDATION_RESULT}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.555314" elapsed="0.000000"/>
+</kw>
+<doc>BDD Then step for negative cases. Checks the failure is actionable and rule-specific.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.553317" elapsed="0.001997"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>negative</tag>
+<tag>payment</tag>
+<tag>R1</tag>
+<status status="PASS" start="2026-06-05T17:08:15.485837" elapsed="2.070475"/>
+</test>
+<test id="s1-s1-t7" name="S7 Wrong Field Types - Fails R1" line="48">
+<kw name="Given Payment Scenario &quot;wrong_type&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:17.559641" level="INFO">${params} = {'scenario': 'wrong_type', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.559641" elapsed="0.000000"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:19.619402" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=wrong_type&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=wrong_type&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:19.620444" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=wrong_type&amp;CellNumber=09120000000 
+ status=200, reason=OK 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:19 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '118'} 
+ body={"status": 200, "payment_methods": [{"id": "1", "type": "online", "title": "Online Payment", "is_clickable": "true"}]} 
+ </msg>
+<msg time="2026-06-05T17:08:19.620444" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.559641" elapsed="2.061799"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.623434" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': '1', 'type': 'online', 'title': 'Online Payment', 'is_clickable': 'true'}]}</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.621440" elapsed="0.002991"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:19.624431" elapsed="0.000000"/>
+</return>
+<msg time="2026-06-05T17:08:19.627420" level="INFO">${http_status} = 200</msg>
+<msg time="2026-06-05T17:08:19.627420" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': '1', 'type': 'online', 'title': 'Online Payment', 'is_clickable': 'true'}]}</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.558641" elapsed="2.068779"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.630407" level="INFO">${HTTP_STATUS} = 200</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.628421" elapsed="0.001986"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.634355" level="INFO">${RESPONSE_BODY} = {'status': 200, 'payment_methods': [{'id': '1', 'type': 'online', 'title': 'Online Payment', 'is_clickable': 'true'}]}</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.630407" elapsed="0.003948"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.636382" level="INFO">HTTP status: 200</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.635354" elapsed="0.001028"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.637383" level="INFO">Response body: {'status': 200, 'payment_methods': [{'id': '1', 'type': 'online', 'title': 'Online Payment', 'is_clickable': 'true'}]}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.636382" elapsed="0.001001"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:17.558641" elapsed="2.078742"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<msg time="2026-06-05T17:08:19.640374" level="FAIL">[R1] Field 'payment_methods[0].id' must be int, but got str. Value='1'</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="FAIL" start="2026-06-05T17:08:19.640374" elapsed="0.000000">[R1] Field 'payment_methods[0].id' must be int, but got str. Value='1'</status>
+</kw>
+<msg time="2026-06-05T17:08:19.641376" level="INFO">${validation_status} = FAIL</msg>
+<msg time="2026-06-05T17:08:19.641376" level="INFO">${validation_result} = [R1] Field 'payment_methods[0].id' must be int, but got str. Value='1'</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.639374" elapsed="0.002002"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.642373" level="INFO">${VALIDATION_STATUS} = FAIL</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.641376" elapsed="0.000997"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.643370" level="INFO">${VALIDATION_RESULT} = [R1] Field 'payment_methods[0].id' must be int, but got str. Value='1'</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.642373" elapsed="0.000997"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.644364" level="INFO">Validation status: FAIL</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.643370" elapsed="0.000994"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.645359" level="INFO">Validation result: [R1] Field 'payment_methods[0].id' must be int, but got str. Value='1'</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.644364" elapsed="0.000995"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.638344" elapsed="0.007015"/>
+</kw>
+<kw name="Then Validation Should Fail With Rule &quot;R1&quot;" owner="payment_steps" source_name="Validation Should Fail With Rule &quot;${rule_code}&quot;">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>FAIL</arg>
+<arg>msg=Expected validation to fail with ${rule_code}, but it passed.</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.646357" elapsed="0.000999"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${VALIDATION_RESULT}</arg>
+<arg>[${rule_code}]</arg>
+<arg>msg=Failure did not contain expected rule code ${rule_code}. Actual: ${VALIDATION_RESULT}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.647356" elapsed="0.000995"/>
+</kw>
+<doc>BDD Then step for negative cases. Checks the failure is actionable and rule-specific.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.646357" elapsed="0.002960"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>negative</tag>
+<tag>payment</tag>
+<tag>R1</tag>
+<status status="PASS" start="2026-06-05T17:08:17.557944" elapsed="2.091373"/>
+</test>
+<test id="s1-s1-t8" name="S8 Non Success HTTP - Fails Fast With Diagnostics" line="54">
+<kw name="Given Payment Scenario &quot;non_success_http&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:19.653304" level="INFO">${params} = {'scenario': 'non_success_http', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.652307" elapsed="0.000997"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:21.693680" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=non_success_http&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=non_success_http&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:21.693680" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=non_success_http&amp;CellNumber=09120000000 
+ status=500, reason=Internal Server Error 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:21 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '76'} 
+ body={"status": 500, "payment_methods": [], "message": "Upstream provider error"} 
+ </msg>
+<msg time="2026-06-05T17:08:21.694679" level="INFO">${response} = &lt;Response [500]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.653304" elapsed="2.041375"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.697675" level="INFO">${body} = {'status': 500, 'payment_methods': [], 'message': 'Upstream provider error'}</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.695675" elapsed="0.002000"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:21.697675" elapsed="0.000942"/>
+</return>
+<msg time="2026-06-05T17:08:21.701654" level="INFO">${http_status} = 500</msg>
+<msg time="2026-06-05T17:08:21.702607" level="INFO">${body} = {'status': 500, 'payment_methods': [], 'message': 'Upstream provider error'}</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.652307" elapsed="2.050300"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.705647" level="INFO">${HTTP_STATUS} = 500</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.702607" elapsed="0.003040"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.709624" level="INFO">${RESPONSE_BODY} = {'status': 500, 'payment_methods': [], 'message': 'Upstream provider error'}</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.706641" elapsed="0.003985"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.711624" level="INFO">HTTP status: 500</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.710626" elapsed="0.000998"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.712618" level="INFO">Response body: {'status': 500, 'payment_methods': [], 'message': 'Upstream provider error'}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.711624" elapsed="0.000994"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:19.651311" elapsed="2.061307"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<msg time="2026-06-05T17:08:21.716570" level="FAIL">[S8] Expected HTTP status 200, but got 500. Response body={'status': 500, 'payment_methods': [], 'message': 'Upstream provider error'}</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="FAIL" start="2026-06-05T17:08:21.715609" elapsed="0.000961">[S8] Expected HTTP status 200, but got 500. Response body={'status': 500, 'payment_methods': [], 'message': 'Upstream provider error'}</status>
+</kw>
+<msg time="2026-06-05T17:08:21.716570" level="INFO">${validation_status} = FAIL</msg>
+<msg time="2026-06-05T17:08:21.717602" level="INFO">${validation_result} = [S8] Expected HTTP status 200, but got 500. Response body={'status': 500, 'payment_methods': [], 'message': 'Upstream provider error'}</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.714578" elapsed="0.003024"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.718598" level="INFO">${VALIDATION_STATUS} = FAIL</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.717602" elapsed="0.000996"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.719600" level="INFO">${VALIDATION_RESULT} = [S8] Expected HTTP status 200, but got 500. Response body={'status': 500, 'payment_methods': [], 'message': 'Upstream provider error'}</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.718598" elapsed="0.001002"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.720574" level="INFO">Validation status: FAIL</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.719600" elapsed="0.000974"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.720574" level="INFO">Validation result: [S8] Expected HTTP status 200, but got 500. Response body={'status': 500, 'payment_methods': [], 'message': 'Upstream provider error'}</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.720574" elapsed="0.000000"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.713614" elapsed="0.006960"/>
+</kw>
+<kw name="Then Validation Should Fail With Rule &quot;S8&quot;" owner="payment_steps" source_name="Validation Should Fail With Rule &quot;${rule_code}&quot;">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>FAIL</arg>
+<arg>msg=Expected validation to fail with ${rule_code}, but it passed.</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.721595" elapsed="0.000997"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${VALIDATION_RESULT}</arg>
+<arg>[${rule_code}]</arg>
+<arg>msg=Failure did not contain expected rule code ${rule_code}. Actual: ${VALIDATION_RESULT}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.722592" elapsed="0.000000"/>
+</kw>
+<doc>BDD Then step for negative cases. Checks the failure is actionable and rule-specific.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.721595" elapsed="0.001994"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>negative</tag>
+<tag>payment</tag>
+<tag>S8</tag>
+<status status="PASS" start="2026-06-05T17:08:19.650313" elapsed="2.073642"/>
+</test>
+<test id="s1-s1-t9" name="S9 Non Success Body Status - Fails Fast With Diagnostics" line="60">
+<kw name="Given Payment Scenario &quot;non_success_body&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:21.726618" level="INFO">${params} = {'scenario': 'non_success_body', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.725619" elapsed="0.000999"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:23.774135" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=non_success_body&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=non_success_body&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:23.774135" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=non_success_body&amp;CellNumber=09120000000 
+ status=200, reason=OK 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:23 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '79'} 
+ body={"status": 503, "payment_methods": [], "message": "Payment aggregation failed"} 
+ </msg>
+<msg time="2026-06-05T17:08:23.774135" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.726618" elapsed="2.049053"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.778039" level="INFO">${body} = {'status': 503, 'payment_methods': [], 'message': 'Payment aggregation failed'}</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.776044" elapsed="0.002993"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:23.779037" elapsed="0.000000"/>
+</return>
+<msg time="2026-06-05T17:08:23.781032" level="INFO">${http_status} = 200</msg>
+<msg time="2026-06-05T17:08:23.782029" level="INFO">${body} = {'status': 503, 'payment_methods': [], 'message': 'Payment aggregation failed'}</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.725619" elapsed="2.056410"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.784027" level="INFO">${HTTP_STATUS} = 200</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.783032" elapsed="0.000995"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.787017" level="INFO">${RESPONSE_BODY} = {'status': 503, 'payment_methods': [], 'message': 'Payment aggregation failed'}</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.785063" elapsed="0.001954"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.788014" level="INFO">HTTP status: 200</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.787017" elapsed="0.000997"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.789049" level="INFO">Response body: {'status': 503, 'payment_methods': [], 'message': 'Payment aggregation failed'}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.789049" elapsed="0.000000"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:21.725619" elapsed="2.063430"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<msg time="2026-06-05T17:08:23.792292" level="FAIL">[S8] Expected body.status=200, but got 503. Body={'status': 503, 'payment_methods': [], 'message': 'Payment aggregation failed'}</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="FAIL" start="2026-06-05T17:08:23.791294" elapsed="0.000998">[S8] Expected body.status=200, but got 503. Body={'status': 503, 'payment_methods': [], 'message': 'Payment aggregation failed'}</status>
+</kw>
+<msg time="2026-06-05T17:08:23.792292" level="INFO">${validation_status} = FAIL</msg>
+<msg time="2026-06-05T17:08:23.792292" level="INFO">${validation_result} = [S8] Expected body.status=200, but got 503. Body={'status': 503, 'payment_methods': [], 'message': 'Payment aggregation failed'}</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.790258" elapsed="0.002034"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.793290" level="INFO">${VALIDATION_STATUS} = FAIL</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.793290" elapsed="0.000000"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.794286" level="INFO">${VALIDATION_RESULT} = [S8] Expected body.status=200, but got 503. Body={'status': 503, 'payment_methods': [], 'message': 'Payment aggregation failed'}</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.794286" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.795280" level="INFO">Validation status: FAIL</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.795280" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.796279" level="INFO">Validation result: [S8] Expected body.status=200, but got 503. Body={'status': 503, 'payment_methods': [], 'message': 'Payment aggregation failed'}</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.795280" elapsed="0.000999"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.790258" elapsed="0.006021"/>
+</kw>
+<kw name="Then Validation Should Fail With Rule &quot;S8&quot;" owner="payment_steps" source_name="Validation Should Fail With Rule &quot;${rule_code}&quot;">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>FAIL</arg>
+<arg>msg=Expected validation to fail with ${rule_code}, but it passed.</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.797244" elapsed="0.000998"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${VALIDATION_RESULT}</arg>
+<arg>[${rule_code}]</arg>
+<arg>msg=Failure did not contain expected rule code ${rule_code}. Actual: ${VALIDATION_RESULT}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.798242" elapsed="0.000997"/>
+</kw>
+<doc>BDD Then step for negative cases. Checks the failure is actionable and rule-specific.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.797244" elapsed="0.001995"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>negative</tag>
+<tag>payment</tag>
+<tag>S8</tag>
+<status status="PASS" start="2026-06-05T17:08:21.724997" elapsed="2.075239"/>
+</test>
+<test id="s1-s1-t10" name="S10 Invalid Price Type - Fails R7" line="66">
+<kw name="Given Payment Scenario &quot;invalid_price_type&quot; Is Requested" owner="payment_steps" source_name="Payment Scenario &quot;${scenario}&quot; Is Requested">
+<kw name="Get Payment Response For Scenario" owner="payment_api">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-05T17:08:23.804257" level="INFO">${params} = {'scenario': 'invalid_price_type', 'CellNumber': '09120000000'}</msg>
+<var>${params}</var>
+<arg>scenario=${scenario}</arg>
+<arg>CellNumber=09120000000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.803263" elapsed="0.000994"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-05T17:08:25.847483" level="INFO">GET Request : url=http://localhost:8080/payment/?scenario=invalid_price_type&amp;CellNumber=09120000000 
+ path_url=/payment/?scenario=invalid_price_type&amp;CellNumber=09120000000 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-06-05T17:08:25.847483" level="INFO">GET Response : url=http://localhost:8080/payment/?scenario=invalid_price_type&amp;CellNumber=09120000000 
+ status=200, reason=OK 
+ headers={'Server': 'BaseHTTP/0.6 Python/3.10.2', 'Date': 'Fri, 05 Jun 2026 13:38:25 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '286'} 
+ body={"status": 200, "payment_methods": [{"id": 8, "type": "bnpl", "title": "پرداخت اعتباری", "is_clickable": true, "source_id": 367, "options": [{"source_id": 386, "title": "1 قسطه", "credit": 50000000, "is_active": true, "is_default": true, "price_type": "cash_price"}]}]} 
+ </msg>
+<msg time="2026-06-05T17:08:25.848463" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>checkout</arg>
+<arg>/payment/</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.804257" elapsed="2.044206"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-05T17:08:25.850461" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title': '1 قسطه', 'credit': 50000000, '...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.849430" elapsed="0.002028"/>
+</kw>
+<return>
+<value>${response.status_code}</value>
+<value>${body}</value>
+<status status="PASS" start="2026-06-05T17:08:25.851458" elapsed="0.000000"/>
+</return>
+<msg time="2026-06-05T17:08:25.854460" level="INFO">${http_status} = 200</msg>
+<msg time="2026-06-05T17:08:25.854460" level="INFO">${body} = {'status': 200, 'payment_methods': [{'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title': '1 قسطه', 'credit': 50000000, '...</msg>
+<var>${http_status}</var>
+<var>${body}</var>
+<arg>${scenario}</arg>
+<doc>Calls GET /payment/?scenario=&lt;scenario&gt;. expected_status=any lets S8 validate diagnostics itself.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.802230" elapsed="2.052230"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:25.856455" level="INFO">${HTTP_STATUS} = 200</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${http_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.855455" elapsed="0.001998"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:25.861435" level="INFO">${RESPONSE_BODY} = {'status': 200, 'payment_methods': [{'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title': '1 قسطه', 'credit': 50000000, '...</msg>
+<arg>${RESPONSE_BODY}</arg>
+<arg>${body}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.857453" elapsed="0.003982"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:25.863391" level="INFO">HTTP status: 200</msg>
+<arg>HTTP status: ${HTTP_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.862432" elapsed="0.000959"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:25.864427" level="INFO">Response body: {'status': 200, 'payment_methods': [{'id': 8, 'type': 'bnpl', 'title': 'پرداخت اعتباری', 'is_clickable': True, 'source_id': 367, 'options': [{'source_id': 386, 'title': '1 قسطه', 'credit': 50000000, 'is_active': True, 'is_default': True, 'price_type': 'cash_price'}]}]}</msg>
+<arg>Response body: ${RESPONSE_BODY}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.864427" elapsed="0.000000"/>
+</kw>
+<doc>BDD Given step: request one fixture-backed scenario from the fake API.</doc>
+<status status="PASS" start="2026-06-05T17:08:23.802230" elapsed="2.063154"/>
+</kw>
+<kw name="When Payment Response Is Validated" owner="payment_steps">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Validate Payment Api Response" owner="payment_validator">
+<msg time="2026-06-05T17:08:25.867418" level="FAIL">[R7] payment_methods[0].options[0].price_type must be one of ['CASH_PRICE', 'CREDIT_PRICE'], but got 'cash_price'</msg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Robot keyword: Validate Payment API Response.</doc>
+<status status="FAIL" start="2026-06-05T17:08:25.867418" elapsed="0.000998">[R7] payment_methods[0].options[0].price_type must be one of ['CASH_PRICE', 'CREDIT_PRICE'], but got 'cash_price'</status>
+</kw>
+<msg time="2026-06-05T17:08:25.868416" level="INFO">${validation_status} = FAIL</msg>
+<msg time="2026-06-05T17:08:25.868416" level="INFO">${validation_result} = [R7] payment_methods[0].options[0].price_type must be one of ['CASH_PRICE', 'CREDIT_PRICE'], but got 'cash_price'</msg>
+<var>${validation_status}</var>
+<var>${validation_result}</var>
+<arg>Validate Payment API Response</arg>
+<arg>${HTTP_STATUS}</arg>
+<arg>${RESPONSE_BODY}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.866423" elapsed="0.001993"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:25.869405" level="INFO">${VALIDATION_STATUS} = FAIL</msg>
+<arg>${VALIDATION_STATUS}</arg>
+<arg>${validation_status}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.869405" elapsed="0.000000"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-05T17:08:25.870406" level="INFO">${VALIDATION_RESULT} = [R7] payment_methods[0].options[0].price_type must be one of ['CASH_PRICE', 'CREDIT_PRICE'], but got 'cash_price'</msg>
+<arg>${VALIDATION_RESULT}</arg>
+<arg>${validation_result}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.870406" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:25.871406" level="INFO">Validation status: FAIL</msg>
+<arg>Validation status: ${VALIDATION_STATUS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.871406" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-05T17:08:25.872399" level="INFO">Validation result: [R7] payment_methods[0].options[0].price_type must be one of ['CASH_PRICE', 'CREDIT_PRICE'], but got 'cash_price'</msg>
+<arg>Validation result: ${VALIDATION_RESULT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.871406" elapsed="0.000993"/>
+</kw>
+<doc>BDD When step: run contract and business-rule validation.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.865384" elapsed="0.007015"/>
+</kw>
+<kw name="Then Validation Should Fail With Rule &quot;R7&quot;" owner="payment_steps" source_name="Validation Should Fail With Rule &quot;${rule_code}&quot;">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${VALIDATION_STATUS}</arg>
+<arg>FAIL</arg>
+<arg>msg=Expected validation to fail with ${rule_code}, but it passed.</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.873403" elapsed="0.000995"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${VALIDATION_RESULT}</arg>
+<arg>[${rule_code}]</arg>
+<arg>msg=Failure did not contain expected rule code ${rule_code}. Actual: ${VALIDATION_RESULT}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.874398" elapsed="0.000995"/>
+</kw>
+<doc>BDD Then step for negative cases. Checks the failure is actionable and rule-specific.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.873403" elapsed="0.002989"/>
+</kw>
+<tag>api</tag>
+<tag>checkout</tag>
+<tag>negative</tag>
+<tag>payment</tag>
+<tag>R7</tag>
+<status status="PASS" start="2026-06-05T17:08:23.801237" elapsed="2.075155"/>
+</test>
+<kw name="Stop Local Payment Fake Server" owner="payment_api" type="TEARDOWN">
+<kw name="Terminate Process" owner="Process">
+<msg time="2026-06-05T17:08:25.880015" level="INFO">Forcefully killing process.</msg>
+<msg time="2026-06-05T17:08:25.985188" level="INFO">Process completed.</msg>
+<arg>payment_fake_server</arg>
+<arg>kill=True</arg>
+<doc>Stops the process gracefully or forcefully.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.879017" elapsed="0.106171"/>
+</kw>
+<doc>Stops the fake API server after suite execution.</doc>
+<status status="PASS" start="2026-06-05T17:08:25.879017" elapsed="0.106171"/>
+</kw>
+<doc>BDD-style scenarios for checkout payment API contract and business rules.</doc>
+<status status="PASS" start="2026-06-05T17:08:03.600262" elapsed="22.384926"/>
+</suite>
+<status status="PASS" start="2026-06-05T17:08:03.560205" elapsed="22.426995"/>
+</suite>
+<statistics>
+<total>
+<stat pass="10" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="10" fail="0" skip="0">api</stat>
+<stat pass="10" fail="0" skip="0">checkout</stat>
+<stat pass="6" fail="0" skip="0">negative</stat>
+<stat pass="10" fail="0" skip="0">payment</stat>
+<stat pass="4" fail="0" skip="0">positive</stat>
+<stat pass="3" fail="0" skip="0">R1</stat>
+<stat pass="2" fail="0" skip="0">R2</stat>
+<stat pass="2" fail="0" skip="0">R4</stat>
+<stat pass="3" fail="0" skip="0">R5</stat>
+<stat pass="2" fail="0" skip="0">R6</stat>
+<stat pass="2" fail="0" skip="0">R7</stat>
+<stat pass="2" fail="0" skip="0">S8</stat>
+</tag>
+<suite>
+<stat name="Features" id="s1" pass="10" fail="0" skip="0">Features</stat>
+<stat name="Payment Rules.Feature" id="s1-s1" pass="10" fail="0" skip="0">Features.Payment Rules.Feature</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

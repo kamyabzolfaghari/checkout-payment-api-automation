@@ -1,0 +1,5 @@
+{
+  "status": 500,
+  "payment_methods": [],
+  "message": "Upstream provider error"
+}

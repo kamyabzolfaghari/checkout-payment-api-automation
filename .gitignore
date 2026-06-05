@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+.DS_Store
+
+reports/fake_server.log
+reports/fake_server.err

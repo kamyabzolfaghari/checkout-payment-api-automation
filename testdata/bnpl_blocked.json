@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "payment_methods": [
+    {
+      "id": 1,
+      "type": "online",
+      "title": "Online Payment",
+      "is_clickable": true
+    },
+    {
+      "id": 8,
+      "type": "bnpl",
+      "title": "پرداخت اعتباری",
+      "is_clickable": false,
+      "source_id": 367,
+      "options": []
+    }
+  ]
+}
